@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased](https://github.com/vusys/laravel-nestedset/compare/v0.25.0...HEAD)
 
+### Fixed
+
+- **No deprecation notice on PHP 8.6 when a tree diff is keyed by an object.** `TreeDiffApplier` builds the key with `spl_object_id()` instead of `spl_object_hash()`, which PHP 8.6 deprecates. CI now also runs on PHP 8.6.
+
 ## [0.25.0](https://github.com/vusys/laravel-nestedset/compare/v0.24.4...v0.25.0) - 2026-11-17
 
 Static analysis for consumers, a fix for booting without a database, and tree predicates that take the node itself.
