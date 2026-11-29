@@ -4,11 +4,15 @@ All notable changes to `vusys/laravel-nestedset` are documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Pre-1.0, backwards-compatibility breaks are allowed when called out under **Changed** / **Removed**.
 
-## [Unreleased](https://github.com/vusys/laravel-nestedset/compare/v0.25.0...HEAD)
+## [Unreleased](https://github.com/vusys/laravel-nestedset/compare/v0.25.1...HEAD)
+
+## [0.25.1](https://github.com/vusys/laravel-nestedset/compare/v0.25.0...v0.25.1) - 2026-11-29
+
+PHP 8.6 support.
 
 ### Fixed
 
-- **No deprecation notice on PHP 8.6 when a tree diff is keyed by an object.** `TreeDiffApplier` builds the key with `spl_object_id()` instead of `spl_object_hash()`, which PHP 8.6 deprecates. CI now also runs on PHP 8.6.
+- **No deprecation notice on PHP 8.6 when a tree diff is keyed by an object** (#268). `TreeDiffApplier` builds the key with `spl_object_id()` instead of `spl_object_hash()`, which PHP 8.6 deprecates. CI now also runs on PHP 8.6.
 
 ## [0.25.0](https://github.com/vusys/laravel-nestedset/compare/v0.24.4...v0.25.0) - 2026-11-17
 
