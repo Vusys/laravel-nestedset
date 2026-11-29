@@ -628,7 +628,7 @@ final class TreeDiffApplier
             return 'a:'.self::canonicalJson($key);
         }
         if (is_object($key)) {
-            return 'o:'.spl_object_hash($key);
+            return 'o:'.spl_object_id($key);
         }
 
         return 't:'.get_debug_type($key);
