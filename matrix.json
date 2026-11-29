@@ -1,7 +1,7 @@
 {
     "schemaVersion": 1,
     "label": "CI matrix",
-    "message": "39 configurations",
+    "message": "43 configurations",
     "color": "success",
     "cacheSeconds": 3600
 }
