@@ -127,7 +127,19 @@ abstract class TestCase extends OrchestraTestCase
             $this->assertUuidMenuItemsTreesIntact();
         }
 
+        // Testbench's migration rollback runs inside parent::tearDown() and
+        // (re)opens a connection that the discarded app then keeps until
+        // PHP's cycle collector happens to run. Four paratest workers can
+        // pile those past PostgreSQL's max_connections (100) first: CI saw
+        // "sorry, too many clients already" on random tests. Close them
+        // after the rollback, whatever order the teardown callbacks run in.
+        $db = $this->app?->make('db');
+
         parent::tearDown();
+
+        foreach ($db?->getConnections() ?? [] as $connection) {
+            $connection->disconnect();
+        }
     }
 
     private function assertCategoriesTreeIntact(): void
