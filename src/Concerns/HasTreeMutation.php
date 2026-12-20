@@ -981,7 +981,6 @@ trait HasTreeMutation
         // left to moveNode()/actSibling() so their existing messages
         // stand; strict containment matches proper descendants only.
         if ($wasExisting
-            && $from !== null
             && $op->node instanceof Model
             && ! config('nestedset.auto_transaction', true)
         ) {
@@ -994,7 +993,7 @@ trait HasTreeMutation
         $previousParentId = $wasExisting ? $this->getParentId() : null;
         $previousDepth = $wasExisting ? $this->getDepth() : 0;
 
-        if ($wasExisting && $from !== null) {
+        if ($wasExisting) {
             EventDispatcher::dispatch(new SubtreeMoving(
                 modelClass: static::class,
                 anchor: $this,
